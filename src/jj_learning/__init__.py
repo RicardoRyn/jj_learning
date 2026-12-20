@@ -3,3 +3,4 @@ def main() -> None:
     print("feat1")
     print("feat2")
     print("fix1")
+    print("refactor1")
