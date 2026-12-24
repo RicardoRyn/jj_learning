@@ -8,10 +8,10 @@ Setup
 - Install the plugin. The examples below use "ga" as the keybinding for both
 | normal and visual mode.
 
-Scenario 1: under the cursor with the command
-+++++++++++---------------------------------------------------
-Situation: The cursor is inside a hunk that
-belongs change.
+Scenario 1: Squash the hunk under the cursor with the command
+--------------------------------------------------------------
+Situation: You're reviewing your diff. The cursor is inside a hunk that
+belongs in the parent change.
 
 Action:
   :JJSquashHunk
@@ -22,10 +22,6 @@ hunks stay in @ as work in progress.
 Scenario 2: Squash the hunk under the cursor with a keybinding
 ---------------------------------------------------------------
 Situation: Same as above, but you want to stay in the flow.
-<delete test lines>
-<delete test lines>
-<delete test lines>
-<delete test lines>
 
 Action: Put the cursor inside the target hunk and press, in normal mode:
   ga
@@ -38,6 +34,12 @@ Scenario 3: Squash multiple hunks with visual mode
 Situation: You've reviewed two separate hunks and want both in @- at once.
 
 Action:
+1. Enter visual mode.
+2. Select the lines covering both hunks.
+3. Press:
+     ga
+  or run:
+     :'<,'>JJSquashHunk
 
 Result: Every hunk overlapping the selection is moved into @-. Hunks outside
 the selection stay untouched in @.
@@ -47,8 +49,8 @@ Summary
   Approach            Command / Key            Scope
   ---------------------------------------------------------------------
   Direct command      :JJSquashHunk            Hunk under cursor
-  Keybinding          gs (normal mode)         Hunk under cursor
-  Visual selection    gs (visual mode)         Hunks overlapping selection
+  Keybinding          ga (normal mode)         Hunk under cursor
+  Visual selection    ga (visual mode)         Hunks overlapping selection
                       or :'<,'>JJSquashHunk
 
 Core workflow: review a hunk -> squash it into @- -> keep the rest as WIP
